@@ -474,8 +474,8 @@ pub mod style {
         let palette = theme.extended_palette();
 
         container::Style {
-            text_color: Some(palette.background.strong.text),
-            background: Some(palette.background.strong.color.into()),
+            text_color: Some(palette.secondary.weak.text),
+            background: Some(palette.secondary.weak.color.into()),
             border: Border {
                 radius: top_only(),
                 ..Border::default()
@@ -488,8 +488,8 @@ pub mod style {
         let palette = theme.extended_palette();
 
         container::Style {
-            text_color: Some(palette.primary.strong.text),
-            background: Some(palette.primary.strong.color.into()),
+            text_color: Some(palette.background.weak.text),
+            background: Some(palette.background.weak.color.into()),
             border: Border {
                 radius: top_only(),
                 ..Border::default()
@@ -516,7 +516,7 @@ pub mod style {
         let palette = theme.extended_palette();
 
         container::Style {
-            background: Some(palette.background.weak.color.into()),
+            background: Some(palette.secondary.strong.color.into()),
             border: Border {
                 width: 2.0,
                 color: palette.primary.strong.color,
