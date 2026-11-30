@@ -10,11 +10,11 @@ pub struct Health {
 }
 
 impl Health {
+    /// Returns health in the form of a tuple: ()
     pub fn get_health(&self) -> (u16, u16, Option<(u16, u16)>) {
         let (hp, max_hp, temporary_hp): (u16, u16, Option<(u16, u16)>);
         if self.wild_shape {
-            hp = self.secondary_hp;
-            max_hp = self.secondary_max_hp;
+            (hp, max_hp) = (self.secondary_hp, self.secondary_max_hp);
             if self.temp_hp > 0 {
                 temporary_hp = Some((self.temp_hp, self.temp_max_hp));
             } else {

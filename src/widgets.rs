@@ -67,18 +67,38 @@ pub fn view_content<'a>(
 
             for (index, (id, roll)) in state.initiative_queue.queue.iter().enumerate() {
                 let character = state.actors.get(id).unwrap();
+                let health_info = character.get_health();
                 let label = format!("{roll} : {}", character.get_name());
                 let is_current = state.initiative_queue.position == Some(index);
-
+                let health_string = match health_info.2 {
+                    Some((temp_hp, temp_max_hp)) => {
+                        let mut temp_string = String::new();
+                        temp_string.push_str(&temp_hp.to_string());
+                        temp_string.push('/');
+                        temp_string.push_str(&temp_max_hp.to_string());
+                        temp_string
+                    }
+                    None => {
+                        let mut temp_string = String::new();
+                        temp_string.push_str(&health_info.0.to_string());
+                        temp_string.push('/');
+                        temp_string.push_str(&health_info.1.to_string());
+                        temp_string
+                    }
+                };
                 let remove_button = button(
                     "Remove",
                     Message::WindowMessage(WindowMessage::RemoveFromInit(index)),
                 );
                 init_display = init_display.push(
-                    container(row![text(label), remove_button])
-                        .padding(6)
-                        .width(Fill)
-                        .style(style::init_entry(state.party.contains(id), is_current)),
+                    container(row![
+                        text(label).width(Fill),
+                        text(health_string).width(Fill),
+                        remove_button
+                    ])
+                    .padding(6)
+                    .width(Fill)
+                    .style(style::init_entry(state.party.contains(id), is_current)),
                 );
             }
 
@@ -86,9 +106,9 @@ pub fn view_content<'a>(
 
             for id in &state.party {
                 let character = state.actors.get(id).unwrap();
-                let char_string = character.get_name();
+                let name_string = character.get_name();
                 party_display = party_display.push(
-                    container(text(char_string))
+                    container(text(name_string))
                         .padding(6)
                         .width(Fill)
                         .style(style::init_entry(state.party.contains(id), false)),
